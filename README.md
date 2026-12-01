@@ -16,5 +16,5 @@
   - [User Stories & Acceptance Criteria](docs/design/user-stories.md)
   - [Architecture & Components](docs/design/Architecture.md)
   - [Data & Content](docs/design/Data-content.md)
-  - [Risks & Constraints](docs/design/Risk-constraints.md)
+  - [Risks & Constraints](docs/design/Risks-constraints.md)
 
