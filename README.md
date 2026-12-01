@@ -10,6 +10,8 @@
 
 - **Wiki**
   - [Wiki Home](../../wiki)
+  - [Design Wiki](../../wiki/Design)
+  - [Proposal Wiki](../../wiki/Proposal)
 - **Design Documentation**
   - [User Stories & Acceptance Criteria](docs/design/user-stories.md)
   - [Architecture & Components](docs/design/Architecture.md)
