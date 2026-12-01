@@ -1,7 +1,18 @@
 ## Project Description
+
+
+
 **BinDay** is a mobile-friendly waste collection planner that shows upcoming pickups and lets residents export a pickup reminder to their calendar.
 
-**Project Docs**
+
+
+## Project Docs
 
 - **Wiki**
-   - [Wiki Home](../../wiki)
+  - [Wiki Home](../../wiki)
+- **Design Documentation**
+  - [User Stories & Acceptance Criteria](docs/design/user-stories.md)
+  - [Architecture & Components](docs/design/Architecture.md)
+  - [Data & Content](docs/design/Data-content.md)
+  - [Risks & Constraints](docs/design/Risk-constraints.md)
+
