@@ -6,18 +6,13 @@
 
 
 
-**Project Docs**
+## Project Docs
 
-* **Wiki**
-
-  * [Wiki Home](../../wiki)
-
-
-
-* \*\*Design Documentation\*\*
-
-  * \[User Stories \& Acceptance Criteria](docs/design/user-stories.md)
-  * \[Architecture \& Components](docs/design/Architecture.md)
-  * \[Data \& Content](docs/design/Data-content.md)
-  * \[Risks \& Constraints](docs/design/Risk-constraints.md)
+- **Wiki**
+  - [Wiki Home](../../wiki)
+- **Design Documentation**
+  - [User Stories & Acceptance Criteria](docs/design/user-stories.md)
+  - [Architecture & Components](docs/design/Architecture.md)
+  - [Data & Content](docs/design/Data-content.md)
+  - [Risks & Constraints](docs/design/Risk-constraints.md)
 
