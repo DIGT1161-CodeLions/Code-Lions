@@ -2,15 +2,9 @@
 
 ## Context
 
-BinDay is a mobile-friendly web application designed to help
+BinDay is a mobile-friendly web application designed to help residents manage their garbage, recycling, and organic waste collection schedules. The architecture prioritizes simplicity, accessibility, and maintainability while minimizing external dependencies for the MVP.
 
-residents manage their garbage, recycling, and organics
-
-collection schedules. The architecture prioritizes simplicity,
-
-accessibility, and maintainability while avoiding unnecessary
-
-external dependencies for the MVP.
+The application allows users to manually configure collection schedules, view upcoming pickups, and export collection reminders to their existing calendar application.
 
 ## Content
 
@@ -28,30 +22,23 @@ external dependencies for the MVP.
 
 ### System Architecture
 
-BinDay will use a client-side architecture. Collection schedules
+BinDay will use a proposed client-side architecture for the MVP. Collection schedules will be processed and stored locally in the user's browser without requiring a dedicated backend or database.
 
-will be processed and stored locally in the user's browser,
+Users will manually configure their collection schedules, with the option to associate them with a location if needed. Collection dates can be adjusted manually when holidays or other disruptions affect regular schedules.
 
-without requiring a dedicated backend or database for the MVP.
+Calendar reminders will be handled by the user's existing calendar application rather than a dedicated notification service.
 
 ```mermaid
-
 flowchart TD
-
-&#x20;   A[User] --> B[React User Interface]
-
-&#x20;   B --> C[Schedule Management]
-
-&#x20;   C <--> D[Local Storage]
-
-&#x20;   C --> E[Pickup Date Calculation]
-
-&#x20;   E --> F[Upcoming Pickups]
-
-&#x20;   F --> G[Calendar Export]
-
-&#x20;   G --> H[User Calendar]
-
+    A[User] --> B[React User Interface]
+    B --> C[Schedule Management]
+    C <--> D[Local Storage]
+    C --> E[Pickup Date Calculation]
+    E --> F[Upcoming Pickups]
+    F --> G[Calendar Export]
+    G --> H[User Calendar]
+    B --> I[Schedule Adjustment]
+    I --> C
 ```
 
 ### Application Components
@@ -59,65 +46,68 @@ flowchart TD
 | Component | Responsibility |
 | --- | --- |
 | Home | Display the next scheduled collection |
-| Add Schedule | Accept collection type, starting date, and frequency |
+| Add Schedule | Accept collection type, starting date, frequency, and optional location |
 | Upcoming Pickups | Display future collection dates chronologically |
-| Schedule Manager | Validate and manage collection schedules |
-| Date Calculator | Calculate weekly and biweekly collection dates |
+| Schedule Manager | Validate, create, update, and remove collection schedules |
+| Date Calculator | Calculate recurring weekly and biweekly collection dates |
+| Schedule Adjustment | Allow users to manually adjust collection dates affected by holidays or other changes |
 | Calendar Export | Generate calendar events with collection reminders |
 | Navigation | Provide consistent navigation between screens |
 
 ### Data Flow
 
-1. The user enters their collection schedule.
-
+1. The user enters their collection schedule and optional location information.
 2. The application validates and stores the schedule locally.
-
 3. The date calculator determines upcoming collection dates.
+4. The user can manually adjust collection dates when necessary.
+5. The interface displays the next and upcoming pickups.
+6. The user exports a selected pickup to their calendar.
+7. The user's calendar application handles reminder delivery.
 
-4. The interface displays the next and upcoming pickups.
+### Data Storage and Privacy
 
-5. The user can export a selected pickup to their calendar.
+The MVP will use browser localStorage to retain collection schedules between sessions. This approach reduces implementation complexity and avoids the need for centralized storage of personal information.
+
+Personal information such as names, email addresses, and phone numbers will not be required for the core functionality. Users should be able to modify or remove their stored collection schedules.
+
+A limitation of local storage is that collection schedules may be lost if browser data is cleared and will not automatically synchronize across devices.
 
 ### Future Considerations
 
+The following features may be considered in future iterations beyond the initial MVP:
+
 - Municipal address lookup and automatic schedule retrieval.
-
-- Push notifications and SMS reminders.
-
+- Automatic holiday schedule adjustments.
+- User accounts and authentication.
+- Push notifications, SMS, and email reminders.
+- Notification delivery tracking.
 - Cloud storage and synchronization across devices.
-
+- Usage analytics and interaction logging.
 - Progressive Web App support for a more native-like experience.
 
 ## Decisions
 
-- Use a mobile-friendly, component-based web architecture
+The following design decisions are proposed for the MVP:
 
-&#x20; to support different screen sizes.
+- Use a mobile-friendly, component-based web architecture to support different screen sizes.
+- Avoid municipal API dependencies to reduce external dependencies and development complexity.
+- Use manual schedule entry and calendar integration to deliver the core functionality.
+- Use browser localStorage instead of a dedicated backend database for the initial implementation.
+- Delegate reminder delivery to the user's existing calendar application.
+- Defer authentication, dedicated notification services, and analytics infrastructure until required by the project scope.
 
-- Avoid municipal API dependencies for the initial MVP.
+**Owner:** Code Lions development team
 
-- Use manual schedule entry and calendar integration to
-
-&#x20; reduce development complexity.
-
-- Proposed: use browser localStorage instead of a dedicated
-
-&#x20; backend database for the MVP.
-
-Owner: Code Lions development team
-
-Date: November 30, 2026 (proposed design record)
+**Date:** November 30, 2026
 
 ## Next Steps
 
-- [ ] Confirm the technology stack with the team.
-
-- [ ] Define reusable interface components.
-
-- [ ] Implement and test collection date calculations.
-
-- [ ] Implement persistent schedule storage.
-
+- [ ] Confirm the technology stack and architecture with the team.
+- [ ] Define reusable interface components based on the existing prototypes.
+- [ ] Finalize the collection schedule data structure.
+- [ ] Implement and test recurring collection date calculations.
+- [ ] Implement persistent schedule storage and manual schedule adjustments.
 - [ ] Validate calendar export and reminder functionality.
+- [ ] Test responsiveness and accessibility across mobile and desktop devices.
 
-Owners and due dates: To be confirmed by the team.
+**Owners and due dates:** To be confirmed during the next team planning session.
