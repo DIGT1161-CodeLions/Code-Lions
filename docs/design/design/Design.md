@@ -1,4 +1,4 @@
-# BinDay — Team Design Document
+# BinDay - Team Design Document
 
 **Course:** DIGT1161 A — Communication & Teamwork in Software Development  
 **Team:** Code Lions (Team 4)  
@@ -131,7 +131,7 @@ The three primary screens from our Lab 4 Figma prototype illustrate the schedule
 
 | Home (S-01) | Add schedule (S-02) | Upcoming (S-03) |
 |---|---|---|
-| ![Home screen](https://raw.githubusercontent.com/DIGT1161-CodeLions/Code-Lions/main/docs/design/images/home.png) | ![Add schedule screen](https://raw.githubusercontent.com/DIGT1161-CodeLions/Code-Lions/main/docs/design/images/add-schedule.png) | ![Upcoming pickups screen](https://raw.githubusercontent.com/DIGT1161-CodeLions/Code-Lions/main/docs/design/images/upcoming.png) |
+| ![Home screen](https://raw.githubusercontent.com/DIGT1161-CodeLions/Code-Lions/main/docs/design/design/images/home.png) | ![Add schedule screen](https://raw.githubusercontent.com/DIGT1161-CodeLions/Code-Lions/main/docs/design/design/images/add-schedule.png) | ![Upcoming pickups screen](https://raw.githubusercontent.com/DIGT1161-CodeLions/Code-Lions/main/docs/design/design/images/upcoming.png) |
 
 ### 3.4 User flows
 
